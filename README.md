@@ -1,78 +1,69 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🍅 Chronos Pomodoro
 
-Currently, two official plugins are available:
+**Cronômetro de produtividade baseado na técnica Pomodoro, construído com React e TypeScript.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-F59E0B?style=for-the-badge)
 
-## React Compiler
+</div>
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+<!-- Quando existirem, mova a demo e a captura de tela para fora deste comentário
+**[🔗 Acessar a demo](https://SEU-LINK)**
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+![Tela do Chronos Pomodoro](./docs/preview.png)
+-->
 
-## Expanding the ESLint configuration
+## 🎯 A proposta
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Trabalhar por horas sem pausas definidas cansa e torna difícil saber para onde o tempo foi. O Chronos Pomodoro propõe dividir o trabalho em ciclos de 25 minutos de foco e 5 de descanso, com uma pausa longa a cada quatro ciclos, e registrar o tempo dedicado a cada tarefa.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+> **Status:** fase inicial. A base de desenvolvimento está pronta e o cronômetro é a próxima etapa.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🗺️ Roadmap
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [x] Base do projeto com Vite, React e TypeScript
+- [x] React Compiler e ESLint configurados
+- [ ] Cronômetro com foco, descanso curto e descanso longo
+- [ ] Durações personalizáveis
+- [ ] Histórico de sessões
+- [ ] Tempo acumulado por tarefa
+- [ ] Demo publicada online
 
+## 🛠️ Stack e decisões técnicas
+
+| Escolha | Por quê |
+| --- | --- |
+| **React 19** | Modelo de componentes e estado, adequado a uma tela que muda a cada segundo |
+| **TypeScript 6** | Erros de tipo aparecem cedo, e o `build` só termina se a checagem passar |
+| **Vite 8** | Atualização instantânea no desenvolvimento (HMR) e build otimizado |
+| **React Compiler** | Memoização automática, com menos `useMemo` e `useCallback` escritos à mão |
+| **ESLint 10** | Regras para TypeScript e para os Hooks do React |
+
+## 🚀 Como rodar
+
+**Pré-requisitos:** [Node.js](https://nodejs.org/) 22.13+ ou 24+ e [Git](https://git-scm.com/).
+
+```bash
+git clone https://github.com/gabrielmendes-dev1/Chronos-Pomodoro.git
+cd Chronos-Pomodoro
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Depois, acesse `http://localhost:5173` (ou o endereço exibido no terminal).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Checa os tipos e gera a versão de produção |
+| `npm run preview` | Serve localmente a versão de produção |
+| `npm run lint` | Analisa o código com o ESLint |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 👨‍💻 Autor
 
-```
+**Gabriel Mendes** · [GitHub](https://github.com/gabrielmendes-dev1)
+<!-- Para incluir o LinkedIn: · [LinkedIn](https://www.linkedin.com/in/SEU-USUARIO) -->
